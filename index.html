@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3MODEL — Showroom 3D</title>
+  <meta name="description" content="Showroom 3D interactivo — explora modelos en tiempo real. Maquetación estilo Xtract." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- Background FX -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">◆</span> 3MODEL
+    </a>
+    <nav class="nav-links">
+      <a href="#showroom">Showroom</a>
+      <a href="#features">Tecnología</a>
+      <a href="#cta">Contacto</a>
+    </nav>
+    <a href="#showroom" class="btn btn-ghost nav-cta">Explorar</a>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge"><span class="dot"></span> Motor 3D en tiempo real</span>
+        <h1>Tus modelos,<br /><span class="grad">en otra dimensión.</span></h1>
+        <p class="lead">
+          Un showroom interactivo estilo <strong>Xtract</strong> para visualizar
+          activos 3D en el navegador. Rotá, hacé zoom y explorá cada detalle sin
+          plugins ni descargas.
+        </p>
+        <div class="hero-actions">
+          <a href="#showroom" class="btn btn-primary">Ver showroom</a>
+          <a href="#features" class="btn btn-outline">Cómo funciona</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>Modelos</span></div>
+          <div class="stat"><b>60fps</b><span>Render</span></div>
+          <div class="stat"><b>0</b><span>Plugins</span></div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <model-viewer
+          class="hero-viewer"
+          src="models/koenigsegg.glb"
+          alt="Modelo 3D destacado"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1"
+          exposure="1.05"
+          environment-image="neutral"
+          camera-orbit="45deg 75deg 105%"
+          interaction-prompt="none">
+          <div class="viewer-loader" slot="progress-bar"></div>
+        </model-viewer>
+        <div class="stage-caption">Koenigsegg · arrastrá para rotar</div>
+      </div>
+    </section>
+
+    <!-- Showroom -->
+    <section id="showroom" class="section">
+      <div class="section-head">
+        <span class="eyebrow">Showroom</span>
+        <h2>Colección interactiva</h2>
+        <p>Cada pieza se renderiza en vivo. Interactuá con cualquiera de ellas.</p>
+      </div>
+      <div class="grid" id="model-grid"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <span class="eyebrow">Tecnología</span>
+        <h2>Diseñado para rendir</h2>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Tiempo real</h3>
+          <p>Renderizado WebGL directo en el navegador, sin builds ni instalaciones.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🎛️</div>
+          <h3>Control total</h3>
+          <p>Órbita, zoom y auto-rotación con controles táctiles y de mouse.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Responsive</h3>
+          <p>Se adapta a cualquier pantalla, de escritorio a móvil, sin perder detalle.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>Formato .glb</h3>
+          <p>Estándar glTF binario: liviano, con texturas y materiales embebidos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="section cta">
+      <div class="cta-inner">
+        <h2>¿Sumamos tu propia maquetación?</h2>
+        <p>Pasame tu diseño estilo Xtract y lo integro pixel a pixel con estos modelos.</p>
+        <a href="#top" class="btn btn-primary">Volver arriba</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>◆ 3MODEL</span>
+    <span>Showroom 3D · construido con model-viewer</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
